@@ -1,0 +1,16 @@
+# docker compose up --build      (backend on http://localhost:8000; run the frontend with npm run dev)
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env            # GEMINI_API_KEY / GROQ_API_KEY, ACCESS_TOKEN, PROFILE_ENCRYPTION_KEY, ...
+    ports:
+      - "8000:8000"
+    volumes:
+      - agent-data:/data       # history, workflows, saved logins survive restarts
+    shm_size: "1gb"            # Chromium needs more than Docker's default 64 MB of shared memory
+    restart: unless-stopped
+
+volumes:
+  agent-data:
